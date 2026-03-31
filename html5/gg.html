@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnBot | Neural 20 Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #05070a; --panel: #0b0e14; --accent: #00f2ff; --faint: #636e72; }
+        body { background: var(--bg); color: #f5f6fa; font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; padding: 0; }
+
+        /* Glowing Header */
+        .hero { padding: 60px 10% 20px 10%; text-align: center; }
+        .hero h1 { font-size: 2.5rem; color: var(--accent); text-shadow: 0 0 15px rgba(0, 242, 255, 0.4); margin-bottom: 25px; }
+        
+        /* Modern Search Input */
+        .search-wrapper { max-width: 700px; margin: 0 auto; }
+        #neuralSearch { 
+            width: 100%; background: var(--panel); border: 2px solid #1e272e; border-radius: 50px; 
+            padding: 16px 30px; color: white; font-size: 1rem; outline: none; transition: 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        #neuralSearch:focus { border-color: var(--accent); box-shadow: 0 0 20px rgba(0, 242, 255, 0.3); }
+
+        /* Dashboard Grid */
+        #resultsGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; padding: 40px 10%; }
+        
+        .card { 
+            background: var(--panel); border: 1px solid #1e272e; padding: 25px; border-radius: 20px; 
+            transition: 0.4s; position: relative; display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .card:hover { transform: translateY(-8px); border-color: var(--accent); box-shadow: 0 10px 30px rgba(0, 242, 255, 0.1); }
+        
+        .tag { font-size: 0.6rem; font-weight: 700; color: #000; background: var(--accent); padding: 3px 10px; border-radius: 50px; text-transform: uppercase; width: fit-content; }
+        .card h3 { margin: 12px 0 8px; font-size: 1.2rem; color: #fff; }
+        .card p { color: var(--faint); font-size: 0.85rem; line-height: 1.5; margin-bottom: 15px; flex-grow: 1; }
+        
+        .launch-btn { text-align: center; padding: 8px; border: 1px solid var(--accent); color: var(--accent); text-decoration: none; border-radius: 10px; font-size: 0.8rem; font-weight: 600; transition: 0.3s; }
+        .launch-btn:hover { background: var(--accent); color: #000; }
+
+        .error-state { grid-column: 1 / -1; text-align: center; padding: 100px; color: var(--faint); font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <h1>Neural Analytics Hub</h1>
+        <div class="search-wrapper">
+            <input type="text" id="neuralSearch" placeholder="Filter by Platform, Category, or Keyword..." onkeyup="processNeuralSearch()">
+        </div>
+    </div>
+
+    <div id="resultsGrid">
+        </div>
+
+    <script>
+        // High-End Dataset: 20 Academic/Marketing Platforms [cite: 10]
+        const neuralData = [
+            { name: "Amazon", cat: "E-Commerce", desc: "Global leader in retail and cloud scaling (AWS).", url: "https://amazon.com" },
+            { name: "Netflix", cat: "Streaming", desc: "Algorithm-based content delivery and global media.", url: "https://netflix.com" },
+            { name: "FlipKart", cat: "E-Commerce", desc: "Major Indian retail ecosystem with localized logistics.", url: "https://flipkart.com" },
+            { name: "Ajio", cat: "Fashion", desc: "Reliance-owned premium digital fashion marketplace.", url: "https://ajio.com" },
+            { name: "Disney+", cat: "Media", desc: "Franchise-based entertainment and multimedia streaming.", url: "https://disneyplus.com" },
+            { name: "YouTube", cat: "Video", desc: "World's largest video sharing and search engine platform.", url: "https://youtube.com" },
+            { name: "Spotify", cat: "Music", desc: "Personalized audio streaming using machine learning.", url: "https://spotify.com" },
+            { name: "Instagram", cat: "Social", desc: "Visual-first marketing and social connection hub.", url: "https://instagram.com" },
+            { name: "LinkedIn", cat: "Professional", desc: "Global network for career growth and B2B marketing.", url: "https://linkedin.com" },
+            { name: "Myntra", cat: "Fashion", desc: "Leading lifestyle store specializing in brand marketing.", url: "https://myntra.com" },
+            { name: "Zomato", cat: "Food-Tech", desc: "Hyper-local delivery service with targeted ad engine.", url: "https://zomato.com" },
+            { name: "Tesla", cat: "Automotive", desc: "Innovation in electric vehicles and AI integration.", url: "https://tesla.com" },
+            { name: "Microsoft", cat: "Software", desc: "Enterprise solutions and (Azure) cloud management.", url: "https://microsoft.com" },
+            { name: "Google", cat: "Search", desc: "The core of modern internet search and data indexing.", url: "https://google.com" },
+            { name: "Uber", cat: "Mobility", desc: "Real-time logistics and ride-sharing architecture.", url: "https://uber.com" },
+            { name: "Twitter/X", cat: "Social", desc: "Real-time news and microblogging marketing channel.", url: "https://twitter.com" },
+            { name: "Airbnb", cat: "Travel", desc: "Global marketplace for unique travel experiences.", url: "https://airbnb.com" },
+            { name: "Slack", cat: "Communication", desc: "Collaborative workspace for professional engineering.", url: "https://slack.com" },
+            { name: "GitHub", cat: "DevOps", desc: "The heart of open-source and version control (Git).", url: "https://github.com" },
+            { name: "Zoom", cat: "Collaboration", desc: "Video conferencing tool for global remote operations.", url: "https://zoom.us" },
+            { name: "Salesforce", cat: "CRM", desc: "Customer relationship management and enterprise marketing platform.", url: "https://www.salesforce.com"}
+        ];
+
+        function renderNeuralGrid(data) {
+            const grid = document.getElementById('resultsGrid');
+            if (data.length === 0) {
+                grid.innerHTML = '<div class="error-state">1. ERROR: No neural matches found in the 20-node cluster.</div>'; // [cite: 15]
+                return;
+            }
+
+            grid.innerHTML = data.map(item => `
+                <div class="card">
+                    <div>
+                        <span class="tag">${item.cat}</span>
+                        <h3>${item.name}</h3>
+                        <p>${item.desc}</p>
+                    </div>
+                    <a href="${item.url}" target="_blank" class="launch-btn">Explore Platform</a>
+                </div>
+            `).join('');
+        }
+
+        function processNeuralSearch() {
+            const query = document.getElementById('neuralSearch').value.toLowerCase(); // Case-insensitive [cite: 13]
+            const filtered = neuralData.filter(p => 
+                p.name.toLowerCase().includes(query) || 
+                p.cat.toLowerCase().includes(query) ||
+                p.desc.toLowerCase().includes(query)
+            );
+            renderNeuralGrid(filtered); // Instant DOM update without refresh [cite: 12, 14]
+        }
+
+        // Initial 20-item load
+        renderNeuralGrid(neuralData);
+    </script>
+</body>
+</html>
