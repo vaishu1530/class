@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Cafe-Irish</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Arial Black', sans-serif;
+        }
+
+        .Main-Wrapper {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* THE GRID LAYER */
+        .Netflix-Poster-Wall {
+            position: absolute;
+            top: -30%;
+            left: -10%;
+            width: 120%;
+            height: 160%;
+            z-index: 1;
+
+            /* 7 UNIQUE IMAGE LINKS */
+            background-image: 
+                linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.1), rgba(0,0,0,0.85)),
+                url('https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&w=300'),
+                url('https://images.pexels.com/photos/1239422/pexels-photo-1239422.jpeg?auto=compress&w=300'),
+                url('https://images.pexels.com/photos/1206385/pexels-photo-1206385.jpeg?auto=compress&w=300'),
+                url('https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&w=300'),
+                url('https://images.pexels.com/photos/230794/pexels-photo-230794.jpeg?auto=compress&w=300'),
+                url('https://images.pexels.com/photos/1002703/pexels-photo-1002703.jpeg?auto=compress&w=300'),
+                url('https://images.pexels.com/photos/894695/pexels-photo-894695.jpeg?auto=compress&w=300');
+
+            /* THE MAGIC FIX: "repeat-y" makes vertical columns. No more overlapping! No more black screen! */
+            background-repeat: 
+                no-repeat, 
+                repeat-y, repeat-y, repeat-y, repeat-y, repeat-y, repeat-y, repeat-y;
+
+            /* POSITION: Spaced out side-by-side using percentages (0% to 100%) so they stay in their lanes */
+            background-position: 
+                center,        
+                0% 0px,        /* Column 1 */
+                16% 80px,      /* Column 2 */
+                33% 20px,      /* Column 3 */
+                50% 100px,     /* Column 4 */
+                66% 40px,      /* Column 5 */
+                83% 120px,     /* Column 6 */
+                100% 0px;      /* Column 7 */
+
+            /* SIZE: Fixed width so they fit perfectly as posters */
+            background-size: 
+                cover, 
+                15vw 25vw, 15vw 25vw, 15vw 25vw, 15vw 25vw, 15vw 25vw, 15vw 25vw, 15vw 25vw;
+
+            /* STYLE: BRIGHTER images (Changed brightness to 0.75 so you can clearly see them) */
+            transform: rotate(-6deg) scale(1.1);
+            
+            filter: blur(2px); 
+            filter: brightness(0.7);
+        }
+
+        .Content {
+            position: relative;
+            text-align: center;
+            color: white;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 5rem;
+            margin: 0;
+            letter-spacing: -2px;
+            text-shadow: 0 0 20px rgba(0, 0, 0, 1);
+        }
+
+        .Order-Btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 18px 55px;
+            background-color: #e50914; 
+            color: white;
+            text-decoration: none;
+            font-size: 1.6rem;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: 0.3s;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+        }
+
+        .Order-Btn:hover {
+            background-color: #ff1e2a;
+            transform: scale(1.08);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="Main-Wrapper">
+        <div class="Cafe-Irish"></div>
+        
+        <div class="Content">
+            <h1>Cafe & Coffee 🍵</h1>
+            <p style="font-size: 1.4rem; font-family: sans-serif; font-weight: bold; text-shadow: 2px 2px 5px #000;">Premium Blends. Attractive Atmosphere. Unique Experience.</p>
+            <a href="#" class="Order-Btn">Book Your Table Now ></a>
+        </div>
+    </div>
+
+</body>
+</html>
